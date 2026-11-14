@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dottie-site.vercel.app/sitemap.xml

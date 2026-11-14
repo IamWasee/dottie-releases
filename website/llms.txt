@@ -1,0 +1,60 @@
+# Dottie
+
+> Dottie is an AI assistant for the Mac that lives in the notch at the top of the screen. You hold Control + Option and ask out loud; she sees your screen, answers in a voice, points at what to click, and can do the clicking and typing for you. Dottie is in a private beta (macOS 14.2 Sonoma or later), with a free version planned and Premium extras later.
+
+Website: https://dottie-site.vercel.app/
+Join the waitlist or apply for the beta: https://dottie-site.vercel.app/apply
+Release notes: https://github.com/IamWasee/dottie-releases/releases
+
+Not to be confused with other products or people named Dottie: this Dottie is a Mac app, an AI companion shown as a small dot in the MacBook notch.
+
+## What Dottie does
+
+- Push-to-talk voice: hold ⌃⌥ (Control + Option), ask, let go. She sees the screen you are on while you hold the keys and answers out loud in about a second, with live captions in the notch. ⌥ Space opens a text box for typing instead.
+- Pointing and circle to ask: she flies her own cursor to the button you need, on any connected monitor. Draw a loop around anything while holding the talk keys and she knows what you mean.
+- Does the job: ask for a whole task ("put my October Uber rides in a spreadsheet and total them") and she clicks, types and scrolls across apps until it is done. Anything that sends, deletes or buys asks you first. Escape stops her.
+- Watch me: show her a task once and she writes down the steps in plain words, then does it herself next time, working around popups and moved buttons.
+- Guides: "how do I add a sound effect in my video editor?" walks you there one click at a time.
+- Teaching with a marker: for math or anything visual she draws arrows, graphs and handwritten equations over your screen or on a notes board.
+- Helpers ("Dots"): background agents that work in their own folder on your Mac with files, a shell and the web (research, documents, code, websites), and can repeat jobs on a schedule.
+- Everyday things: dictation in any app, fixing selected text, focus mode, folder cleanup, reminders and calendar, music and volume, smart home, meeting notes, texting Dottie from your phone.
+- Levels: finished jobs earn XP that unlocks cursor shapes and notch effects.
+- Works offline for simple commands (opening apps, moving windows, music, volume, shortcuts) through a small model that runs on the Mac.
+
+## Privacy
+
+- Dottie only sees your screen while you hold the talk keys. An optional screen memory is off until you turn it on and keeps no screenshots.
+- She never records or types your passwords.
+- AI keys live on Dottie's server, never inside the app.
+- Meeting mode is off until you start it; audio is never kept, only notes.
+
+## Plans
+
+- Free: push-to-talk voice and typing, pointing, circle to ask, guides, dictation, helpers and routines with a monthly limit, offline instant commands.
+- Premium (coming soon, price to be announced): higher limits, texting Dottie from your phone, meeting notes with live answer hints, smart home, game mode and profile cosmetics.
+
+## FAQ
+
+### How do I get Dottie?
+Dottie is in a private beta right now. Join the waitlist to hear when she opens up, or apply to be a beta tester to try her first and help shape her. There will be a free version, with Premium extras like phone texting, meeting notes and smart home later.
+
+### Which Macs does it run on?
+Any Mac on macOS 14.2 (Sonoma) or later. Dottie lives in the menu bar and the notch; on Macs without a notch she sits in a small pill at the top center of the screen.
+
+### Is she watching my screen all the time?
+No. A single frame of your screen goes with your question while you hold the talk keys. The optional "remember what's on my screen" journal is off until you turn it on, keeps no screenshots, and skips apps you choose.
+
+### What are Dots?
+Dots are helpers that work by themselves in their own folder on your Mac. Give one a task out loud or in Home → Dots, and it reports back in the notch with the files it made. They can repeat jobs on a schedule, like a morning check of your inbox.
+
+### Can she click and type for me?
+Yes. Ask her to do something ("open youtube and search lofi") and she clicks, types and scrolls step by step. Press Escape any time to stop her. Anything that sends, deletes or buys asks you first.
+
+### Does it work without internet?
+Opening apps, moving windows, music, volume and everyday shortcuts work offline through a small model that runs on your Mac. Talking, pointing and helpers need a connection.
+
+### Can I change the shortcut or her voice?
+Both. Record any shortcut in Settings → Shortcuts, and pick a voice and personality in Settings → Voice. You can even write your own personality in a line.
+
+### How do updates work?
+Dottie checks for new versions every few hours and updates herself in place in a few seconds. No dragging a new copy into Applications.
