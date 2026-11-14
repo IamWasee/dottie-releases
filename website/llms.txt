@@ -2,9 +2,9 @@
 
 > Dottie is an AI assistant for the Mac that lives in the notch at the top of the screen. You hold Control + Option and ask out loud; she sees your screen, answers in a voice, points at what to click, and can do the clicking and typing for you. Dottie is in a private beta (macOS 14.2 Sonoma or later), with a free version planned and Premium extras later.
 
-Website: https://dottie-site.vercel.app/
-Join the waitlist or apply for the beta: https://dottie-site.vercel.app/apply
-Release notes: https://github.com/IamWasee/dottie-releases/releases
+- [Website](https://dottie-site.vercel.app/): what Dottie is, features, privacy, plans and FAQ
+- [Join the waitlist or apply for the beta](https://dottie-site.vercel.app/apply)
+- [Release notes](https://github.com/IamWasee/dottie-releases/releases)
 
 Not to be confused with other products or people named Dottie: this Dottie is a Mac app, an AI companion shown as a small dot in the MacBook notch.
 

@@ -43,6 +43,7 @@
   --fg:#f2edfb;
   --muted:rgba(242,237,251,.62);
   --faint:rgba(242,237,251,.40);
+  --faint-text:rgba(242,237,251,.52); /* faint copy that still passes WCAG AA (4.5:1) on the dark surfaces */
   --gold:#f6c768;
   --rose:#ea7fa6;
   --violet:#9a6bff;
@@ -129,7 +130,7 @@ a{color:inherit}
 .btn-main:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 36px -8px rgba(234,127,166,.7),0 0 0 1px rgba(255,255,255,.2)}
 .btn-ghost{color:var(--fg);background:rgba(29,25,41,.8);box-shadow:0 0 0 1px var(--line-strong) inset}
 .btn-ghost:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(236,228,255,.3) inset}
-.cta small{font-size:12.5px;color:var(--faint)}
+.cta small{font-size:12.5px;color:var(--faint-text)}
 
 /* scattered desktop things */
 .scatter{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -273,7 +274,7 @@ a{color:inherit}
 .demo-replay{position:absolute;right:14px;bottom:12px;z-index:21;font-family:var(--mono);font-size:11.5px;color:var(--muted);background:rgba(0,0,0,.6);
   border:1px solid var(--line-strong);padding:6px 11px;border-radius:999px;cursor:pointer}
 .demo-replay:hover{color:var(--fg)}
-.screen-note{text-align:center;font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:14px;text-wrap:balance}
+.screen-note{text-align:center;font-family:var(--mono);font-size:12px;color:var(--faint-text);margin-top:14px;text-wrap:balance}
 @media (max-width:720px){
   .desk{grid-template-columns:minmax(0,1fr);padding:160px 12px 56px;gap:0}
   .desk > .awin{grid-area:1/1;transform:translateY(16px) scale(.94);opacity:.55}
@@ -301,7 +302,7 @@ a{color:inherit}
 .mail-list.filtered .mrow.other{display:none}
 .mail-read{padding:14px;font-size:13px;display:flex;flex-direction:column;gap:8px}
 .mr-empty{color:#a69eb4;margin:auto}
-.mail-read h5{margin:0;font-size:14px}
+.mail-read .mr-h{margin:0;font-size:14px;font-weight:bold}
 .mail-read .line{display:flex;justify-content:space-between;color:#5a5366;border-bottom:1px dashed #e4dfeb;padding-bottom:6px}
 .mail-read .amt{font-weight:700;color:#211b2b;background:linear-gradient(transparent 55%,rgba(246,199,104,.6) 55%);padding:0 2px}
 .grid-sheet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);font-size:12.5px;background:#fff}
@@ -322,7 +323,7 @@ a{color:inherit}
 .phases{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:ph}
 .phases li{counter-increment:ph;display:grid;grid-template-columns:30px 1fr;gap:2px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(21,18,31,.6);transition:border-color .25s,background .25s}
 .phases li::before{content:counter(ph);grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.06);color:var(--muted)}
-.phases li b{font-size:15.5px}.phases li span{font-size:13.5px;color:var(--faint)}
+.phases li b{font-size:15.5px}.phases li span{font-size:13.5px;color:var(--faint-text)}
 .phases li.on{border-color:rgba(246,199,104,.45);background:rgba(246,199,104,.07)}
 .phases li.on::before{background:var(--marker);color:#1a1222}
 .learn-stage{position:relative;border-radius:18px;border:1px solid var(--line-strong);overflow:hidden;padding:56px 22px 22px;
@@ -350,7 +351,7 @@ a{color:inherit}
 .more-menu div.hl{background:#7b4ee8;color:#fff}
 .invoice{padding:14px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:7px}
 .inv-empty{color:#a69eb4;margin-top:60px;text-align:center}
-.invoice h5{margin:0;font-size:15px;font-family:var(--display)}
+.invoice .inv-h{margin:0;font-size:15px;font-family:var(--display);font-weight:bold}
 .invoice .il{display:flex;justify-content:space-between;color:#5a5366;border-bottom:1px solid #eee9f3;padding-bottom:5px}
 .invoice .il.t{font-weight:700;color:#211b2b;border:0}
 .save-sheet{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(250px,92%);background:#fff;border:1px solid #ddd7e6;border-radius:0 0 12px 12px;box-shadow:0 18px 36px -14px rgba(0,0,0,.45);padding:12px;display:flex;flex-direction:column;gap:9px;font-size:12.5px;z-index:2}
@@ -383,7 +384,7 @@ a{color:inherit}
 
 /* ---------- section heads ---------- */
 section{position:relative}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint-text)}
 .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:46px}
 .sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
 .sec-head p{color:var(--muted);max-width:52ch;margin:0;text-wrap:balance}
@@ -396,7 +397,7 @@ section{position:relative}
 .copy{display:flex;flex-direction:column;gap:16px;min-width:0}
 .copy h3{font-family:var(--display);font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}
 .copy p{margin:0;color:var(--muted);font-size:16.5px}
-.copy .say{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+.copy .say{font-family:var(--mono);font-size:12.5px;color:var(--faint-text)}
 .copy .say b{color:var(--gold);font-weight:500}
 .bubble{align-self:flex-start;position:relative;max-width:100%;padding:13px 18px;border-radius:22px 22px 6px 22px;font-size:19px;line-height:1.3;font-weight:500;
   color:#fff;background:linear-gradient(180deg,#5a8bff,#3567e6);box-shadow:0 10px 26px -10px rgba(76,141,255,.7)}
@@ -503,9 +504,9 @@ section{position:relative}
 .card .glyph svg{width:19px;height:19px}
 .card:nth-child(3n+2) .glyph{background:rgba(246,199,104,.13);color:var(--gold)}
 .card:nth-child(3n) .glyph{background:rgba(234,127,166,.13);color:var(--rose)}
-.card h4{margin:0;font-family:var(--display);font-size:19px;letter-spacing:-.02em;font-weight:600}
+.card h3{margin:0;font-family:var(--display);font-size:19px;letter-spacing:-.02em;font-weight:600}
 .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
-.card .q{margin-top:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.card .q{margin-top:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint-text)}
 
 /* ---------- levels ---------- */
 .levels{padding-block:70px 90px}
@@ -558,12 +559,12 @@ section{position:relative}
 .plan .tag{position:absolute;top:-12px;right:22px;font-family:var(--hand);font-size:22px;font-weight:700;color:#1a1222;background:var(--gold);padding:0 12px;border-radius:8px;transform:rotate(4deg)}
 .plan h3{margin:0;font-family:var(--display);font-size:26px;letter-spacing:-.03em}
 .price{font-family:var(--display);font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.price small{font-family:var(--body);font-size:15px;color:var(--faint);font-weight:400;letter-spacing:0}
+.price small{font-family:var(--body);font-size:15px;color:var(--faint-text);font-weight:400;letter-spacing:0}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--muted)}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--gold)}
 .plan .btn{margin-top:auto;justify-content:center}
-.fine{text-align:center;color:var(--faint);font-size:13px;margin-top:20px}
+.fine{text-align:center;color:var(--faint-text);font-size:13px;margin-top:20px}
 
 /* ---------- faq ---------- */
 .faq{padding-block:20px 110px}
@@ -582,13 +583,13 @@ details .ans{padding:0 22px 20px;color:var(--muted);font-size:15.5px;max-width:6
 .final h2{font-family:var(--display);font-size:clamp(38px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 26px;text-wrap:balance}
 footer{border-top:1px solid var(--line);padding-block:48px 0;overflow:hidden}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;font-size:14px}
-.foot h5{margin:0 0 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.foot h3{margin:0 0 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint-text);font-weight:500}
 .foot a{display:block;color:var(--muted);text-decoration:none;margin-bottom:8px}
 .foot a:hover{color:var(--fg)}
-.foot p{color:var(--faint);margin:0;max-width:34ch;font-size:13.5px}
+.foot p{color:var(--faint-text);margin:0;max-width:34ch;font-size:13.5px}
 .wordmark{font-family:var(--display);font-weight:800;font-size:clamp(120px,27vw,360px);letter-spacing:-.06em;line-height:.8;text-align:center;margin-top:40px;
   background:linear-gradient(180deg,rgba(242,237,251,.14),rgba(242,237,251,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;transform:translateY(12%)}
-.copyline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);padding-top:28px}
+.copyline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--faint-text);padding-top:28px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
@@ -651,7 +652,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 0;overflow:hidden}
 <header class="menubar">
   <div class="wrap">
     <nav class="mb-left" aria-label="Main">
-      <a class="mb-brand" href="#top"><img src="img/fd405a14db.png" alt="">dottie</a>
+      <a class="mb-brand" href="#top"><img src="img/logo-72.png" alt="">dottie</a>
       <a href="#features">features</a>
       <a href="#helpers">helpers</a>
       <a href="#privacy">privacy</a>
@@ -1038,14 +1039,14 @@ footer{border-top:1px solid var(--line);padding-block:48px 0;overflow:hidden}
         </div>
       </div>
       <div class="cosmetics">
-        <div class="cos"><img src="img/e0e35e80d6.png" alt=""><span>sparkle dot</span></div>
-        <div class="cos"><img src="img/d9532aee6a.png" alt=""><span>disco ball</span></div>
-        <div class="cos"><img src="img/81b90d24a9.png" alt=""><span>comet</span></div>
-        <div class="cos"><img src="img/30b69757e1.png" alt=""><span>galaxy</span></div>
-        <div class="cos"><img src="img/24757eb082.png" alt=""><span>trophy</span></div>
-        <div class="cos"><img src="img/8d107f0374.png" alt=""><span>rainbow glow</span></div>
-        <div class="cos locked"><img src="img/6785efe7ef.png" alt=""><span>dragon king · lv 20</span></div>
-        <div class="cos locked"><img src="img/045ed0a2b7.png" alt=""><span>aurora · lv 12</span></div>
+        <div class="cos"><img src="img/e0e35e80d6.png" alt="" width="61" height="61"><span>sparkle dot</span></div>
+        <div class="cos"><img src="img/d9532aee6a.png" alt="" width="61" height="61"><span>disco ball</span></div>
+        <div class="cos"><img src="img/81b90d24a9.png" alt="" width="61" height="61"><span>comet</span></div>
+        <div class="cos"><img src="img/30b69757e1.png" alt="" width="61" height="47"><span>galaxy</span></div>
+        <div class="cos"><img src="img/24757eb082.png" alt="" width="61" height="61"><span>trophy</span></div>
+        <div class="cos"><img src="img/8d107f0374.png" alt="" width="61" height="39"><span>rainbow glow</span></div>
+        <div class="cos locked"><img src="img/6785efe7ef.png" alt="" width="61" height="53"><span>dragon king · lv 20</span></div>
+        <div class="cos locked"><img src="img/045ed0a2b7.png" alt="" width="61" height="49"><span>aurora · lv 12</span></div>
       </div>
     </div>
   </div>
@@ -1156,12 +1157,12 @@ footer{border-top:1px solid var(--line);padding-block:48px 0;overflow:hidden}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="mb-brand" href="#top" style="display:flex;margin-bottom:12px;color:var(--fg)"><img src="img/fd405a14db.png" alt="" style="width:26px;height:26px;border-radius:7px">dottie</a>
+        <a class="mb-brand" href="#top" style="display:flex;margin-bottom:12px;color:var(--fg)"><img src="img/logo-72.png" alt="" style="width:26px;height:26px;border-radius:7px">dottie</a>
         <p>An AI buddy that lives in your Mac's notch. Dottie only sees your screen when you hold the talk keys.</p>
       </div>
-      <div><h5>product</h5><a href="#features">Features</a><a href="#helpers">Helpers</a><a href="#faq">FAQ</a></div>
-      <div><h5>trust</h5><a href="#privacy">Privacy</a><a href="https://github.com/IamWasee/dottie-releases/releases">Release notes</a></div>
-      <div><h5>early access</h5><a href="apply.html#waitlist">Join the waitlist</a><a href="apply.html#beta">Beta testers</a></div>
+      <div><h3>product</h3><a href="#features">Features</a><a href="#helpers">Helpers</a><a href="#faq">FAQ</a></div>
+      <div><h3>trust</h3><a href="#privacy">Privacy</a><a href="https://github.com/IamWasee/dottie-releases/releases">Release notes</a></div>
+      <div><h3>early access</h3><a href="apply.html#waitlist">Join the waitlist</a><a href="apply.html#beta">Beta testers</a></div>
     </div>
     <div class="copyline"><span>© 2026 Dottie</span><span class="mono">hold ⌃ ⌥ to talk</span></div>
     <div class="wordmark" aria-hidden="true">dottie</div>
@@ -1225,7 +1226,7 @@ const moreFeatures = [
 document.getElementById('grid').innerHTML = moreFeatures.map(([glyphName, title, text, example]) => `
   <article class="card reveal">
     <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyphPaths[glyphName]}</svg></span>
-    <h4>${title}</h4><p>${text}</p><span class="q">${example}</span>
+    <h3>${title}</h3><p>${text}</p><span class="q">${example}</span>
   </article>`).join('');
 
 /* FAQ */
@@ -1424,7 +1425,7 @@ function sheetCell(row, column){ return document.querySelector(`#gridSheet [data
 function showRideEmail(rideIndex){
   const ride = octoberRides[rideIndex];
   mailList.querySelectorAll('.mrow').forEach(row => row.classList.toggle('sel', row.dataset.ride === String(rideIndex)));
-  mailReader.innerHTML = `<h5>Thanks for riding, Alex</h5><div class="line"><span>${ride.date}</span><span>${ride.trip}</span></div><div class="line"><span>Total</span><span class="amt">${ride.amount}</span></div>`;
+  mailReader.innerHTML = `<div class="mr-h">Thanks for riding, Alex</div><div class="line"><span>${ride.date}</span><span>${ride.trip}</span></div><div class="line"><span>Total</span><span class="amt">${ride.amount}</span></div>`;
 }
 
 const scenes = {
@@ -1716,7 +1717,7 @@ function setBanner(mode, text){
   } else learnBannerText.textContent = text;
 }
 function showInvoice(clientName, total){
-  billElements.invoice.innerHTML = `<h5>${clientName}</h5><div class="il"><span>Invoice #2026-${clientName === 'Acme Co' ? '031' : '044'}</span><span>Due Nov 30</span></div>` +
+  billElements.invoice.innerHTML = `<div class="inv-h">${clientName}</div><div class="il"><span>Invoice #2026-${clientName === 'Acme Co' ? '031' : '044'}</span><span>Due Nov 30</span></div>` +
     `<div class="il"><span>Design work</span><span>${total}</span></div><div class="il t"><span>Total</span><span>${total}</span></div>`;
 }
 function addHowtoLine(index){ const item = document.createElement('li'); item.innerHTML = howtoLines[index]; howtoSteps.appendChild(item); }
