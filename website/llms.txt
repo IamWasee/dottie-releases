@@ -18,7 +18,6 @@ Not to be confused with other products or people named Dottie: this Dottie is a 
 - Teaching with a marker: for math or anything visual she draws arrows, graphs and handwritten equations over your screen or on a notes board.
 - Helpers ("Dots"): background agents that work in their own folder on your Mac with files, a shell and the web (research, documents, code, websites), and can repeat jobs on a schedule.
 - Everyday things: dictation in any app, fixing selected text, focus mode, folder cleanup, reminders and calendar, music and volume, smart home, meeting notes, texting Dottie from your phone.
-- Levels: finished jobs earn XP that unlocks cursor shapes and notch effects.
 - Works offline for simple commands (opening apps, moving windows, music, volume, shortcuts) through a small model that runs on the Mac.
 
 ## Privacy
