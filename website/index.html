@@ -164,7 +164,7 @@ a{color:inherit}
 .scribble-note svg{display:block;margin-top:4px}
 
 /* Dottie's pointer */
-.dpointer{width:30px;height:34px;filter:drop-shadow(0 0 10px rgba(76,141,255,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.dpointer{width:30px;height:34px;filter:drop-shadow(0 0 10px rgba(234,127,166,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 
 /* ---------- demo screen: one whole job across two apps ---------- */
 .demo-section{padding-block:12px 40px}
@@ -741,7 +741,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 0;overflow:hidden}
   <div class="wrap try-head">
     <span class="eyebrow">watch her work</span>
     <h2>A whole Mac. Go ahead, touch everything.</h2>
-    <p>Every app on this Mac works. Click around, then hold <kbd>⌃</kbd> <kbd>⌥</kbd> and ask Dottie for something, or pick one of the jobs below and watch her do it from where your cursor is.</p>
+    <p>Every app on this Mac works. Click around, then hold <kbd>⌃</kbd> <kbd>⌥</kbd> and ask Dottie for something. Try “plan a trip to Tokyo”, “sort my desktop” or “put my invoices in a sheet” and watch her do it from where your cursor is.</p>
   </div>
   <div class="dm-mount" data-mac="demos"></div>
 </section>
@@ -1143,6 +1143,8 @@ layoutChainRuleNote();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutChainRuleNote);
 
 </script>
+<script src="js/pointer-art.js"></script>
+<script src="js/cursor.js" defer></script>
 <script src="mac/core.js" defer></script>
 <script src="mac/apps.js" defer></script>
 <script src="mac/lines.js" defer></script>

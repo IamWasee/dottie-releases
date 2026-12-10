@@ -42,7 +42,8 @@
   }
 
   /* ---------------- her cursor ---------------- */
-  const ARROW = '<svg viewBox="0 0 26 30"><defs><linearGradient id="dmcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient></defs><path d="M3 2l19 12.5-8.6 1.6 5 9.4-3.6 1.9-5-9.5L3 24z" fill="url(#dmcg)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  let arrowCount = 0;
+  const ARROW = () => window.DOTTIE_POINTER_SVG ? window.DOTTIE_POINTER_SVG('dmcg' + (arrowCount++)) : '';
   class Cursor {
     constructor(mac, options) {
       options = options || {};
@@ -50,7 +51,7 @@
       this.el = document.createElement('div');
       this.el.className = 'dm-cur' + (options.dot ? ' dot' : '');
       if (options.color) this.el.style.setProperty('--c', options.color);
-      this.el.innerHTML = ARROW + '<span class="lbl"></span>';
+      this.el.innerHTML = ARROW() + '<span class="lbl"></span>';
       this.labelEl = this.el.querySelector('.lbl');
       mac.screen.appendChild(this.el);
       this.x = options.x != null ? options.x : 720; this.y = options.y != null ? options.y : 450;
@@ -86,15 +87,19 @@
   function frame() {
     controllers.forEach(controller => {
       const cursor = controller.cursor;
-      if (!cursor || cursor.flying || !cursor.follow) return;
+      if (!cursor) return;
+      if (cursor.flying || !cursor.follow) { cursor.el.style.opacity = ''; return; }
       const box = controller.mac.viewport.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) return;
       const inside = pointer.x >= box.left && pointer.x <= box.right && pointer.y >= box.top && pointer.y <= box.bottom;
-      if (!inside) return;
+      // Outside the Mac the page-wide cursor (js/cursor.js) is Dottie, so this one steps aside
+      // and comes back at the visitor's pointer when they move into the Mac again.
+      if (!inside) { cursor.el.style.opacity = '0'; controller.wasOutside = true; return; }
       const spot = controller.mac.local(pointer.x, pointer.y);
       const targetX = DM.clamp(spot.x + 20, 0, 1420), targetY = DM.clamp(spot.y + 14, 0, 880);
-      cursor.set(cursor.x + (targetX - cursor.x) * 0.16, cursor.y + (targetY - cursor.y) * 0.16);
-      if (!controller.greeted) { controller.greeted = true; cursor.label('Hi, I’m Dottie. I follow you around.'); setTimeout(() => { if (!controller.busy) cursor.label(''); }, 2600); }
+      if (controller.wasOutside) { controller.wasOutside = false; cursor.set(targetX, targetY); cursor.el.style.opacity = ''; }
+      else cursor.set(cursor.x + (targetX - cursor.x) * 0.16, cursor.y + (targetY - cursor.y) * 0.16);
+      if (!controller.greeted) { controller.greeted = true; if (document.querySelector('.dt-cur')) return; cursor.label('Hi, I’m Dottie. I follow you around.'); setTimeout(() => { if (!controller.busy) cursor.label(''); }, 2600); }
     });
     requestAnimationFrame(frame);
   }
@@ -1074,22 +1079,12 @@
     buildPanel() {
       const panel = document.createElement('div');
       panel.className = 'dm-panel';
-      if (this.kind === 'demos') {
-        const demos = [
-          ['50 invoices → one spreadsheet', 'Every invoice in Mail read and typed into Sheets, totalled and charted, in about 20 seconds.'],
-          ['The app redesigns mid-job', 'Halfway through replying to Sam, Mail changes its whole look. She finds the new Send button anyway.'],
-          ['Five Dots plan Tokyo', 'Five helpers work five apps at once: calendar, itinerary, playlist, group chat and budget.'],
-          ['Your phone drives the Mac', 'Tap a message on the phone. The Mac does it and texts you back a screenshot.'],
-          ['The meeting just ended', 'Notes, Calendar, Reminders and the team chat all update the second the call is over.'],
-          ['200 messy files, sorted', 'Folders made, duplicates caught and every screenshot renamed by what’s in it.']
-        ];
-        panel.innerHTML = `<div class="hint">The blue cursor is Dottie. She follows <b>your</b> cursor, and leaves it to do the work. Hold <span class="dm-kbd">⌃</span> <span class="dm-kbd">⌥</span> to talk to her, or pick a job:</div>` +
-          `<div class="dm-demos">${demos.map(([title, text], index) => `<button class="dm-demo" data-demo="${index + 1}"><span class="n">${index + 1}</span><span><b>${esc(title)}</b><span>${esc(text)}</span></span></button>`).join('')}</div>` +
-          `<div class="dm-ctrls"><button class="dm-btn" data-stop>■ Stop</button><button class="dm-btn" data-talk>🎙 What can I say?</button><button class="dm-btn" data-sound></button><button class="dm-btn" data-reset>↺ Reset this Mac</button></div>`;
-      } else {
+      // Wasee (10 Dec): no job panel under the demos Mac; visitors ask Dottie with ⌃⌥ instead.
+      if (this.kind === 'demos') return;
+      {
         panel.innerHTML = `<div class="hint">Press <b>Watch me</b> (or hold <span class="dm-kbd">⌃</span> <span class="dm-kbd">⌥</span> and say it), do anything on this Mac, then press <b>Done</b>. Your jobs stay in this browser only.</div>` +
           `<div class="dm-ctrls"><button class="dm-btn rec" data-watch>● Watch me</button><button class="dm-btn" data-stop>■ Stop</button><button class="dm-btn" data-sound></button><button class="dm-btn" data-reset>↺ Reset this Mac</button></div>` +
-          `<div class="dm-jobs"></div><div class="dm-steps"></div>`;
+          `<div class="dm-jobs"></div>`;
       }
       this.mac.mount.appendChild(panel);
       this.panel = panel;
