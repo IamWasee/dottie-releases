@@ -196,6 +196,83 @@
   ];
   const SpeechRecognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+  /* Ears: the mic is also recorded while the talk keys are held, so when the browser's own speech
+     recognition hears nothing (Opera, Brave and Firefox have none that works; Chrome needs Google's
+     servers) the clip is turned into words in the browser by Whisper tiny (transformers.js, loaded
+     the first time it's needed, about 40 MB, cached by the browser after). */
+  const WHISPER_LIBRARY = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+  const WHISPER_MODEL = 'Xenova/whisper-tiny.en';
+  const Ears = {
+    stream: null, recorder: null, chunks: [], pending: false, closeTimer: 0, whisper: null, whisperReady: false,
+    webSpeechBroken: !SpeechRecognizer,
+    async open() {
+      clearTimeout(this.closeTimer);
+      if (this.stream && this.stream.active) return this.stream;
+      this.pending = true;
+      try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+      finally { this.pending = false; }
+      return this.stream;
+    },
+    // keep the mic open for a minute after the last hold so the next one starts instantly, then let it go
+    closeSoon() { clearTimeout(this.closeTimer); this.closeTimer = setTimeout(() => { if (this.stream) this.stream.getTracks().forEach(track => track.stop()); this.stream = null; }, 60000); },
+    async begin(session) {
+      this.chunks = []; this.recorder = null;
+      if (!navigator.mediaDevices || !window.MediaRecorder) return 'unsupported';
+      let stream;
+      try { stream = await this.open(); }
+      catch (error) { return error && (error.name === 'NotFoundError' || error.name === 'OverconstrainedError') ? 'no-mic' : 'blocked'; }
+      if (!session.live) { this.closeSoon(); return 'late'; }
+      try {
+        const recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = event => { if (event.data && event.data.size) this.chunks.push(event.data); };
+        recorder.start();
+        this.recorder = recorder;
+        return 'ok';
+      } catch (error) { return 'unsupported'; }
+    },
+    finish() {
+      const recorder = this.recorder;
+      this.recorder = null;
+      this.closeSoon();
+      if (!recorder || recorder.state === 'inactive') return Promise.resolve(null);
+      return new Promise(resolve => {
+        recorder.onstop = () => resolve(this.chunks.length ? new Blob(this.chunks, { type: recorder.mimeType || 'audio/webm' }) : null);
+        try { recorder.stop(); } catch (error) { resolve(null); }
+      });
+    },
+    loadWhisper() {
+      if (!this.whisper) {
+        this.whisper = import(WHISPER_LIBRARY).then(library => {
+          library.env.allowLocalModels = false;
+          return library.pipeline('automatic-speech-recognition', WHISPER_MODEL, { device: 'wasm', dtype: 'q8' });
+        }).then(pipe => { this.whisperReady = true; return pipe; });
+        this.whisper.catch(() => { this.whisper = null; });
+      }
+      return this.whisper;
+    },
+    async toSamples(blob) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      const context = new AudioContextClass();
+      let decoded;
+      try { decoded = await context.decodeAudioData(await blob.arrayBuffer()); } finally { try { context.close(); } catch (error) {} }
+      const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
+      const source = offline.createBufferSource();
+      source.buffer = decoded; source.connect(offline.destination); source.start();
+      return (await offline.startRendering()).getChannelData(0);
+    },
+    async transcribe(blob) {
+      const samples = await this.toSamples(blob);
+      let energy = 0;
+      for (let index = 0; index < samples.length; index++) energy += samples[index] * samples[index];
+      if (samples.length < 16000 * 0.3 || Math.sqrt(energy / samples.length) < 0.004) return '';
+      const pipe = await this.loadWhisper();
+      const output = await pipe(samples);
+      // Whisper writes [BLANK_AUDIO], (music) and the like for silence; those aren't words
+      const text = String((output && output.text) || '').replace(/\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g, ' ').replace(/\s+/g, ' ').trim();
+      return /[a-z0-9]/i.test(text) ? text : '';
+    }
+  };
+
   /* ---------------- the screenshot Dottie texts to the phone ---------------- */
   function screenThumb(mac, width) {
     const wrap = document.createElement('div');
@@ -400,7 +477,7 @@
       const jobs = this.jobs.map(job => 'Do ' + job.name);
       return `<div class="heard">${heard ? esc(heard) : 'Listening… say something, or tap a phrase'}</div>` +
         phraseGroups.map(([title, phrases]) => `<h6>${title}</h6><div class="chips">${(title === 'Teach me' ? phrases.concat(jobs) : phrases).map(phrase => `<button data-say="${esc(phrase)}">${esc(phrase)}</button>`).join('')}</div>`).join('') +
-        `<div class="note">${note || (SpeechRecognizer ? 'Keep holding <b>⌃ ⌥</b> and talk. Let go when you’re done.' : 'This browser can’t hear you here (Chrome and Edge can), so tap a phrase instead.')}</div>` +
+        `<div class="note">${note || 'Keep holding <b>⌃ ⌥</b> and talk. Let go when you’re done.'}</div>` +
         (this.sticky ? '<button data-close style="position:absolute;right:12px;top:10px;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer">✕</button>' : '');
     }
     showPhrases(on, sticky) {
@@ -1135,8 +1212,17 @@
       this.target = controller;
       this.transcript = '';
       this.finalText = '';
+      this.problem = '';
+      const session = this.session = { live: true };
       if (controller) controller.listenUI(true); else PagePop.show(true);
-      if (!SpeechRecognizer) return;
+      if (Ears.webSpeechBroken) Ears.loadWhisper();
+      this.earsReady = Ears.begin(session).then(state => {
+        if (state === 'blocked') this.problem = 'The microphone is blocked for this page. Allow it from the icon in the address bar, or tap a phrase.';
+        if (state === 'no-mic') this.problem = 'I can’t find a microphone. Check System Settings → Privacy → Microphone for your browser, or tap a phrase.';
+        if (this.problem && session.live) this.heard('', this.problem);
+        return state;
+      });
+      if (Ears.webSpeechBroken) return;
       try {
         const recognition = new SpeechRecognizer();
         recognition.lang = 'en-US';
@@ -1153,29 +1239,48 @@
           this.heard('“' + this.transcript + '”');
         };
         recognition.onerror = event => {
-          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') this.heard('', 'The microphone is blocked for this page, so tap a phrase instead.');
+          // network / service errors mean this browser's speech service doesn't work here (Opera, Brave,
+          // offline Chrome): Whisper takes over for this hold and every hold after it
+          if (event.error === 'network' || event.error === 'service-not-allowed' || event.error === 'language-not-supported') { Ears.webSpeechBroken = true; Ears.loadWhisper(); }
         };
         recognition.onend = () => { if (this.endWaiter) this.endWaiter(); };
         recognition.start();
         this.recognition = recognition;
-      } catch (error) { this.recognition = null; }
+      } catch (error) { this.recognition = null; Ears.webSpeechBroken = true; Ears.loadWhisper(); }
     },
     heard(text, note) { if (this.target) this.target.heard(text, note); else PagePop.heard(text, note); },
     async stop(heldMs) {
       const controller = this.target;
+      const session = this.session;
+      if (session) session.live = false;
       if (controller) controller.mac.notch.classList.remove('listen');
+      const stopped = [];
       if (this.recognition) {
         const recognition = this.recognition;
         this.recognition = null;
-        await new Promise(resolve => { this.endWaiter = resolve; try { recognition.stop(); } catch (error) { resolve(); } setTimeout(resolve, 1200); });
-        this.endWaiter = null;
+        stopped.push(new Promise(resolve => { this.endWaiter = resolve; try { recognition.stop(); } catch (error) { resolve(); } setTimeout(resolve, 1200); }));
       }
-      const text = (this.transcript || '').trim();
+      await (this.earsReady || Promise.resolve());
+      const clip = Ears.finish();
+      await Promise.all(stopped);
+      this.endWaiter = null;
+      let text = (this.transcript || '').trim();
+      const showList = () => { if (controller) controller.showPhrases(true, true); else PagePop.show(true, true); };
+      if (!text && heldMs >= 450) {
+        const blob = await clip;
+        if (blob && this.session === session) {
+          this.heard('Thinking…', Ears.whisperReady ? '' : 'Getting my ears ready. The first time takes a few seconds.');
+          try { text = await Ears.transcribe(blob); } catch (error) { text = ''; this.problem = this.problem || 'I couldn’t load my ears in this browser. Try Chrome or Safari, or tap a phrase.'; }
+          if (this.session !== session) return; // a newer hold started meanwhile
+        }
+      }
       if (text) {
         if (controller) controller.showPhrases(false); else PagePop.show(false);
         this.handle(text, controller);
-      } else if (heldMs < 450 || !SpeechRecognizer) {
-        if (controller) controller.showPhrases(true, true); else PagePop.show(true, true);
+      } else if (heldMs < 450) {
+        showList();
+      } else if (this.problem) {
+        showList(); this.heard('', this.problem);
       } else {
         if (controller) { controller.showPhrases(true, true); controller.say('nohear'); } else { PagePop.show(true, true); PagePop.say('nohear'); }
       }
@@ -1276,7 +1381,10 @@
     Voice.stop(heldMs);
   };
   document.addEventListener('keyup', release);
-  window.addEventListener('blur', () => release(null));
+  // a key let go while the mic prompt had focus never reaches the page: the next event shows the keys are up
+  ['pointermove', 'pointerdown'].forEach(type => document.addEventListener(type, event => { if (Voice.holding && !Ears.pending && !(event.ctrlKey && event.altKey)) release(null); }, { passive: true }));
+  // the mic permission prompt takes focus away; that isn't the visitor letting go
+  window.addEventListener('blur', () => { if (!Ears.pending) release(null); });
 
   /* ---------------- starting the Macs ---------------- */
   const isPhoneOrTablet = () => window.matchMedia('(max-width: 820px)').matches || (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches);
