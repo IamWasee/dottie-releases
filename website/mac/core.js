@@ -277,7 +277,7 @@
       const element = document.createElement('div');
       element.className = 'dm-win opening';
       element.dataset.win = appId;
-      element.innerHTML = `<div class="dm-tb${app.tall ? ' tall' : ''}" data-drag="win"><div class="dm-lights">` +
+      element.innerHTML = `<div class="dm-tb${app.tall ? ' tall' : ''}" data-drag="win" data-dact="win.zoom"><div class="dm-lights">` +
         `<button class="c" data-act="win.close" aria-label="Close">${UI.x}</button><button class="m" data-act="win.min" aria-label="Minimize">${UI.min}</button><button class="z" data-act="win.zoom" aria-label="Zoom">${UI.zoom}</button>` +
         `</div><div class="dm-title"></div><div class="dm-tools"></div></div><div class="dm-body"></div><div class="dm-resize" data-drag="resize"></div>`;
       if (app.cls) element.classList.add(app.cls);
@@ -653,7 +653,11 @@
 
       screen.addEventListener('pointerdown', event => this.pointerDown(event));
       screen.addEventListener('click', event => this.clicked(event, 'act'));
-      screen.addEventListener('dblclick', event => this.clicked(event, 'dact'));
+      // A click re-draws what it selects, and the browser fires no dblclick when the first click's
+      // element is gone, so a real double click is the second click (detail 2). Dottie's own
+      // double clicks are dispatched as dblclick events.
+      screen.addEventListener('click', event => { if (event.detail === 2) this.clicked(event, 'dact'); });
+      screen.addEventListener('dblclick', event => { if (!event.isTrusted) this.clicked(event, 'dact'); });
       screen.addEventListener('contextmenu', event => { event.preventDefault(); this.clicked(event, 'ctx'); });
       screen.addEventListener('input', event => this.typed(event));
       screen.addEventListener('change', event => this.typed(event));
@@ -689,7 +693,13 @@
     }
     clicked(event, kind) {
       const attribute = 'data-' + kind;
-      const target = event.target.closest(`[${attribute}]`);
+      let target = event.target.closest(`[${attribute}]`);
+      // a click re-draws what it selects, so by the second click of a double click the first one's
+      // element is gone and the browser fires dblclick on their common parent: look again at the spot
+      if (kind === 'dact' && (!target || !this.screen.contains(target))) {
+        const under = document.elementFromPoint(event.clientX, event.clientY);
+        if (under && this.screen.contains(under)) target = under.closest(`[${attribute}]`);
+      }
       if (kind === 'act' && this.openMenu && !(event.target.closest('.dm-menu') && target) && !(target && target.dataset.act === 'mb.menu')) {
         if (!event.target.closest('.dm-menu')) this.closeMenus();
       }
