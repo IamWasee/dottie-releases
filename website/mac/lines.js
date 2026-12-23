@@ -18,7 +18,7 @@ window.DM_LINES = {
   "help": "Hold Control and Option, then say what you want. The things you can say show up while you hold the keys.",
   "real": "This Mac is pretend. I'm real, though. Get me on your real Mac from the page below.",
   "get": "I'm in private beta right now. Here's where you sign up.",
-  "price": "There will be a free version. Join the waitlist and you'll hear first.",
+  "price": "Pro is twenty dollars a month, Max is a hundred, and Control is four ninety-four. Join the waitlist and you'll hear first.",
   "privacy": "Only one frame of your screen goes with your question, and only while you hold the keys.",
   "fallback": "I don't understand. Please download the app to chat with me normally.",
   "nohear": "I didn't catch that. Try again, or tap one of the phrases.",

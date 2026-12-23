@@ -29,13 +29,14 @@ Not to be confused with other products or people named Dottie: this Dottie is a 
 
 ## Plans
 
-- Free: push-to-talk voice and typing, pointing, circle to ask, guides, dictation, helpers and routines with a monthly limit, offline instant commands.
-- Premium (coming soon, price to be announced): higher limits, texting Dottie from your phone, meeting notes with live answer hints, smart home, game mode and profile cosmetics.
+- Pro, $20 a month: everyday use of everything Dottie does.
+- Max, $100 a month: 5 times the use of Pro.
+- Control, $494 a month: 25 times the use of Pro.
 
 ## FAQ
 
 ### How do I get Dottie?
-Dottie is in a private beta right now. Join the waitlist to hear when she opens up, or apply to be a beta tester to try her first and help shape her. There will be a free version, with Premium extras like phone texting, meeting notes and smart home later.
+Dottie is in a private beta right now. Join the waitlist to hear when she opens up, or apply to be a beta tester to try her first and help shape her. Plans are Pro at $20 a month, Max at $100 and Control at $494.
 
 ### Which Macs does it run on?
 Any Mac on macOS 14.2 (Sonoma) or later. Dottie lives in the menu bar and the notch; on Macs without a notch she sits in a small pill at the top center of the screen.
